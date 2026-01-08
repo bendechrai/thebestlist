@@ -167,3 +167,19 @@ htmlcov/
 .cache/
 .parcel-cache/
 .turbo/
+
+# ============================================
+# NEXT.JS & TYPESCRIPT
+# ============================================
+
+# TypeScript
+*.tsbuildinfo
+next-env.d.ts
+
+# Playwright
+/test-results/
+/playwright-report/
+/blob-report/
+/playwright/.cache/
+
+/lib/generated/prisma
