@@ -1,88 +1,118 @@
-# IssueOps
+# The Best List
 
-> Build software by having conversations. No coding required.
+[![Railway Deploy](https://railway.app/button.svg)](https://railway.app/template/thebestlist)
 
-IssueOps is a framework for autonomous AI-driven development. You describe what you want to build in GitHub Issues, and Claude builds it.
+> The best ever todo list application in the world
 
-## How It Works
+The Best List reimagines task management with AI-powered intelligence, effortless usability, and novel organization paradigms.
 
-```
-You (Product Owner)          GitHub Issues              Claude (Developer)
-      │                           │                           │
-      │   "Build me a todo app"   │                           │
-      │──────────────────────────▶│                           │
-      │                           │   Reads, asks questions   │
-      │                           │◀──────────────────────────│
-      │   Answers questions       │                           │
-      │──────────────────────────▶│──────────────────────────▶│
-      │                           │                           │
-      │                           │   Proposes tech stack     │
-      │                           │◀──────────────────────────│
-      │   "Looks good, go ahead"  │                           │
-      │──────────────────────────▶│──────────────────────────▶│
-      │                           │                           │
-      │                           │   Opens PR with code      │
-      │                           │◀──────────────────────────│
-      │                           │                           │
-      │   Merges PR               │                           │
-      │◀──────────────────────────│                           │
-      │                           │                           │
-      │   "Now add user login"    │                           │
-      │──────────────────────────▶│                           │
-      │                           │          ...              │
-```
+## Features (In Development)
 
-## Who Is This For?
+- **Effortless usability**: Keyboard shortcuts, intuitive navigation, mobile-first design
+- **Multi-user collaboration**: Share lists with granular permission controls
+- **AI-powered intelligence**: Natural language processing for smart task creation
+- **Novel organization**: Moving beyond traditional list structures
+- **Extensibility**: Voice input, MCP server integration, and more
 
-- **Non-developers** who want to build software without learning to code
-- **Developers** who want to describe features and let AI implement them
-- **Teams** who want a documented, issue-driven development process
-- **Anyone** who wants to experiment with AI-assisted software development
+## Tech Stack
+
+- **Frontend**: Next.js 16 (App Router), TypeScript, Tailwind CSS, shadcn/ui
+- **Backend**: tRPC (type-safe API layer)
+- **Database**: PostgreSQL with Prisma ORM
+- **Authentication**: NextAuth.js
+- **Hosting**: Railway
+- **Testing**: Vitest, Playwright, React Testing Library
+
+## Deployment
+
+This application is deployed to Railway with automatic deployments from the `main` branch.
+
+**Staging Environment**: [Your Railway URL here]
+
+For detailed deployment information, see [docs/DEPLOYMENT.md](./docs/DEPLOYMENT.md).
+
+## Development
+
+This project is built using an AI-driven development workflow. We use GitHub Issues for planning and Claude for implementation.
 
 ## Getting Started
 
-See [SETUP.md](./SETUP.md) for step-by-step instructions.
+### Local Development
 
-**Quick version:**
-1. Use this repo as a template
-2. Add your Claude token to GitHub Secrets
-3. Install the Claude GitHub App
-4. Create a Project Kickoff issue and say `@claude Let's get started!`
+```bash
+# Clone the repository
+git clone https://github.com/bendechrai/thebestlist.git
+cd thebestlist
 
-## What You Need
+# Install dependencies
+npm install
 
-- A GitHub account
-- A **Claude Max subscription** ($100/month) OR an Anthropic API key
-- About 10 minutes for setup
+# Set up environment variables
+cp .env.example .env
+# Edit .env with your local database URL
 
-## Philosophy
+# Run database migrations
+npx prisma migrate dev
 
-- **Conversations, not code** - Describe what you want in plain English
-- **Issues are the source of truth** - All decisions are documented in issues
-- **Humans approve, Claude implements** - You stay in control
+# Start development server
+npm run dev
+```
+
+Visit `http://localhost:3000` to see the application.
+
+### Environment Variables
+
+Copy `.env.example` to `.env` and configure:
+
+- `DATABASE_URL`: PostgreSQL connection string
+- `NEXTAUTH_URL`: Your application URL
+- `NEXTAUTH_SECRET`: Secret for NextAuth.js (generate with `openssl rand -base64 32`)
+
+See `.env.example` for all required variables.
+
+## Contributing
+
+This project uses an AI-driven development workflow:
+
+1. **File an issue** describing what you want to build
+2. **Claude implements** the feature with tests
+3. **Review the PR** and provide feedback
+4. **Merge** when ready
+
+See [CLAUDE.md](./CLAUDE.md) for detailed development workflow.
+
+## Development Philosophy
+
+- **Conversations, not code** - Describe what you want in GitHub Issues
+- **Issues are the source of truth** - All decisions documented in issues and ADRs
+- **Humans approve, Claude implements** - Product owner stays in control
 - **Small iterations** - One feature per issue, one branch per issue
-- **Quality through tests** - Claude writes tests, CI enforces them
+- **Quality through tests** - All changes include tests, CI enforces them
 
 ## Project Structure
 
 ```
-your-project/
-├── CLAUDE.md              # Instructions for Claude (auto-configured on kickoff)
-├── .github/
-│   ├── workflows/
-│   │   └── claude.yml     # The automation that makes this work
-│   └── ISSUE_TEMPLATE/    # Templates for different issue types
+thebestlist/
+├── app/                   # Next.js app directory
+├── lib/                   # Shared utilities and components
+├── prisma/                # Database schema and migrations
 ├── docs/
-│   └── decisions/         # Architecture Decision Records
-└── src/                   # Your code (Claude creates this)
+│   ├── decisions/         # Architecture Decision Records (ADRs)
+│   └── DEPLOYMENT.md      # Deployment guide
+├── .github/
+│   ├── workflows/         # CI/CD automation
+│   └── ISSUE_TEMPLATE/    # Issue templates
+├── CLAUDE.md              # Development workflow and instructions
+├── package.json           # Dependencies and scripts
+└── railway.json           # Railway deployment configuration
 ```
 
-## Learn More
+## Documentation
 
-- [SETUP.md](./SETUP.md) - Detailed setup instructions
-- [CLAUDE.md](./CLAUDE.md) - How Claude works on this project
-- [docs/FAQ.md](./docs/FAQ.md) - Frequently asked questions
-- [docs/decisions/](./docs/decisions/) - Architecture decisions
+- [CLAUDE.md](./CLAUDE.md) - Development workflow and how to work with Claude
+- [SETUP.md](./SETUP.md) - Project setup instructions
+- [docs/DEPLOYMENT.md](./docs/DEPLOYMENT.md) - Deployment guide for Railway
+- [docs/decisions/](./docs/decisions/) - Architecture Decision Records (ADRs)
 
 ## License
 
