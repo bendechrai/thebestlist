@@ -1,34 +1,18 @@
-# {{PROJECT_NAME}}
+# The Best List
 
-> {{PROJECT_DESCRIPTION}}
-
-<!-- 
-🤖 CLAUDE: FIRST-RUN SETUP INSTRUCTIONS
-=======================================
-STOP! Before doing anything, check the repository name.
-
-If the repository is named "issueops" (regardless of owner):
-- This is a TEMPLATE repository (or a fork of one)
-- DO NOT replace {{PROJECT_NAME}} or {{PROJECT_DESCRIPTION}}
-- DO NOT delete this comment block
-- Treat this as a project called "IssueOps" with vision: "A framework for autonomous AI-driven development"
-- Work on improving the template, not initializing it
-
-If the repository has ANY OTHER NAME:
-- This is a project created from the template
-- Proceed with initialization:
-  1. Read the project name and description from the Kickoff issue
-  2. Replace {{PROJECT_NAME}} with the actual project name (in the heading above)
-  3. Replace {{PROJECT_DESCRIPTION}} with the project description (in the blockquote above)
-  4. Update the "Project Vision" section with details from the kickoff issue
-  5. Delete this entire HTML comment block
-  6. Commit these changes as your first action
-=======================================
--->
+> The best ever todo list application in the world
 
 ## Project Vision
 
-_Describe what you're building and why. This section will be populated during project kickoff._
+**The Best List** reimagines task management with a focus on:
+
+- **Effortless usability**: Keyboard shortcuts, intuitive navigation, mobile-first design
+- **Multi-user collaboration**: Invite others to lists with granular permission controls
+- **AI-powered intelligence**: Natural language processing turns "I need to report my company taxes by next week" into a properly scheduled, categorized todo with smart reminders
+- **Novel organization paradigms**: Moving beyond traditional list structures to explore innovative ways of organizing tasks
+- **Extensibility**: Voice input, MCP server integration, and user-managed LLM API keys for personalized AI assistance
+
+This is a greenfield project prioritizing innovation over convention, building the task management tool we wish existed.
 
 ## Roles
 
@@ -179,11 +163,15 @@ node --version && npm init -y && npm install next
 
 ## Architecture
 
-_This section is populated as decisions are made._
-
 See `/docs/decisions/` for all architectural decision records.
 
-**Current stack**: TBD (will be decided via ADR process)
+**Current stack**:
+- **Frontend**: Next.js 16 (App Router), TypeScript, Tailwind CSS, shadcn/ui
+- **Backend**: tRPC (type-safe API layer)
+- **Database**: PostgreSQL with Prisma ORM
+- **Authentication**: NextAuth.js
+- **Hosting**: Railway
+- **Testing**: Vitest (unit/integration), Playwright (E2E), React Testing Library (components)
 
 ## Repository Structure
 
